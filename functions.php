@@ -273,6 +273,138 @@ add_action( 'template_redirect', function () {
   exit;
 } );
 
+// ナビ・ボタン・本文に残っている旧 URL（/author/{ユーザー名}/）のリンクは、表示時に Online contents の URL にする
+// （サイトエディターのナビゲーションはリンクを編集しにくいため、データはそのままで差し替える）
+add_filter( 'render_block', function ( $html, $block ) {
+  if ( is_admin() || ! get_option( 'page_for_posts' ) || strpos( $html, '/author/' ) === false ) {
+    return $html;
+  }
+  if ( ! in_array( $block['blockName'], array( 'core/navigation-link', 'core/navigation-submenu', 'core/button', 'core/paragraph' ), true ) ) {
+    return $html;
+  }
+  $home = preg_quote( untrailingslashit( home_url() ), '#' );
+  return preg_replace(
+    '#href="(?:' . $home . ')?/author/[^/"?]+/?"#',
+    'href="' . esc_url( raki_online_contents_url() ) . '"',
+    $html
+  );
+}, 10, 2 );
+
+// ナビゲーションのリンクを「外観 → メニュー」で編集できるようにする
+// 位置「ヘッダーナビ」にメニューを割り当てると、ヘッダー・フッターのナビゲーションブロックはそのメニューの項目で表示する
+// （ブロックの色・サブメニュー・スマホのメニューはそのまま。未割り当てならサイトエディターのナビゲーションを使う）
+add_action( 'after_setup_theme', function () {
+  register_nav_menus( array( 'header' => 'ヘッダーナビ（ヘッダー・フッター共通）' ) );
+} );
+
+// メニュー項目 → ナビゲーションのブロック（サブメニューのある項目は navigation-submenu）
+function raki_menu_items_to_blocks( $items, $by_parent ) {
+  $blocks = array();
+  foreach ( $items as $item ) {
+    $children   = $by_parent[ $item->ID ] ?? array();
+    $is_submenu = ! empty( $children );
+    $attrs      = array(
+      'label'         => $item->title,
+      'url'           => $item->url,
+      'kind'          => 'custom',
+      'type'          => 'custom',
+      'opensInNewTab' => $item->target === '_blank',
+    );
+    $classes = array_filter( (array) $item->classes );
+    if ( $classes ) {
+      $attrs['className'] = implode( ' ', $classes );
+    }
+    if ( $is_submenu ) {
+      $attrs['style'] = array( 'typography' => array( 'fontSize' => '1rem' ) );
+    }
+    $inner    = $is_submenu ? raki_menu_items_to_blocks( $children, $by_parent ) : array();
+    $blocks[] = array(
+      'blockName'    => $is_submenu ? 'core/navigation-submenu' : 'core/navigation-link',
+      'attrs'        => $attrs,
+      'innerBlocks'  => $inner,
+      'innerHTML'    => '',
+      'innerContent' => array_fill( 0, count( $inner ), null ),
+    );
+  }
+  return $blocks;
+}
+
+add_filter( 'block_core_navigation_render_inner_blocks', function ( $inner_blocks ) {
+  $locations = get_nav_menu_locations();
+  if ( empty( $locations['header'] ) ) {
+    return $inner_blocks;
+  }
+  $items = wp_get_nav_menu_items( $locations['header'], array( 'update_post_term_cache' => false ) );
+  if ( ! $items ) {
+    return $inner_blocks;
+  }
+  $by_parent = array();
+  foreach ( $items as $item ) {
+    $by_parent[ (int) $item->menu_item_parent ][] = $item;
+  }
+  // ナビゲーションブロックから受け取る文脈（色・サブメニューの開き方など）を引き継ぐ
+  $context = ( function () {
+    return $this->available_context;
+  } )->call( $inner_blocks );
+  return new WP_Block_List( raki_menu_items_to_blocks( $by_parent[0] ?? array(), $by_parent ), $context );
+} );
+
+// 「外観 → メニュー」を初めて開いたとき、ヘッダーナビが未割り当てなら、今のナビゲーションの中身でメニューを作って割り当てる（1 回だけ）
+add_action( 'load-nav-menus.php', function () {
+  if ( has_nav_menu( 'header' ) || get_option( 'raki_header_menu_seeded' ) || ! current_user_can( 'edit_theme_options' ) ) {
+    return;
+  }
+  $navigation = get_posts( array( 'post_type' => 'wp_navigation', 'post_status' => 'publish', 'numberposts' => 1, 'orderby' => 'ID', 'order' => 'ASC' ) );
+  if ( ! $navigation ) {
+    return;
+  }
+  $menu_id = wp_create_nav_menu( 'ヘッダーナビ' );
+  if ( is_wp_error( $menu_id ) ) {
+    return;
+  }
+  $position = 0;
+  $add      = function ( $blocks, $parent_id ) use ( &$add, &$position, $menu_id ) {
+    foreach ( $blocks as $block ) {
+      if ( ! in_array( $block['blockName'], array( 'core/navigation-link', 'core/navigation-submenu' ), true ) ) {
+        continue;
+      }
+      $url = (string) ( $block['attrs']['url'] ?? '' );
+      // 旧 Online contents（著者アーカイブ）は新しい URL にしておく
+      if ( preg_match( '#/author/[^/?]+/?$#', $url ) ) {
+        $url = raki_online_contents_url();
+      }
+      $item_id = wp_update_nav_menu_item( $menu_id, 0, array(
+        'menu-item-title'     => $block['attrs']['label'] ?? '',
+        'menu-item-url'       => $url,
+        'menu-item-type'      => 'custom',
+        'menu-item-status'    => 'publish',
+        'menu-item-target'    => empty( $block['attrs']['opensInNewTab'] ) ? '' : '_blank',
+        'menu-item-parent-id' => $parent_id,
+        'menu-item-position'  => ++$position,
+      ) );
+      if ( ! is_wp_error( $item_id ) && ! empty( $block['innerBlocks'] ) ) {
+        $add( $block['innerBlocks'], $item_id );
+      }
+    }
+  };
+  $add( parse_blocks( $navigation[0]->post_content ), 0 );
+
+  $locations           = get_nav_menu_locations();
+  $locations['header'] = $menu_id;
+  set_theme_mod( 'nav_menu_locations', $locations );
+  update_option( 'raki_header_menu_seeded', 1, false );
+} );
+
+// 「外観 → メニュー」を開いたときは、最後に編集したメニューではなく、表示に使っている「ヘッダーナビ」を開く
+// （ほかのメニューはプルダウンで選べば今までどおり編集できる）
+add_action( 'load-nav-menus.php', function () {
+  $locations = get_nav_menu_locations();
+  if ( isset( $_REQUEST['menu'] ) || isset( $_REQUEST['action'] ) || empty( $locations['header'] ) ) {
+    return;
+  }
+  update_user_meta( get_current_user_id(), 'nav_menu_recently_edited', (int) $locations['header'] );
+}, 20 );
+
 // ログインしていない人には REST API のユーザー一覧・ユーザー情報を出さない
 add_filter( 'rest_endpoints', function ( $endpoints ) {
   if ( is_user_logged_in() ) {
