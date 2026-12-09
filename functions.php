@@ -240,6 +240,8 @@ add_action( 'pre_get_posts', function ( $query ) {
   $query->set( 'order', 'DESC' );
 
   if ( $is_online_all ) {
+    // 著者アーカイブだった頃と同じく「先頭に固定」の投稿を先頭に足さない（絞り込み時に別カテゴリーが混ざるため）
+    $query->set( 'ignore_sticky_posts', true );
     $online_cat = sanitize_title( (string) $query->get( 'oc' ) );
     if ( $online_cat ) {
       $query->set( 'category_name', $online_cat );
@@ -271,6 +273,14 @@ add_action( 'template_redirect', function () {
   }
   wp_safe_redirect( $url, 301 );
   exit;
+} );
+
+// トップページの旧スラッグ（/sample-page/）はトップへ 301 転送する（固定ページは旧スラッグの転送が自動で付かないため）
+add_action( 'template_redirect', function () {
+  if ( is_404() && preg_match( '#^/sample-page(/|$)#', (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ) ) {
+    wp_safe_redirect( home_url( '/' ), 301 );
+    exit;
+  }
 } );
 
 // ナビ・ボタン・本文に残っている旧 URL（/author/{ユーザー名}/）のリンクは、表示時に Online contents の URL にする
@@ -883,6 +893,8 @@ function create_books_taxonomies() {
                 'add_new_item'  => '新規カテゴリーを追加',
             ),
             'public'       => true,
+            'publicly_queryable' => false, // 一覧ページ（/books_category/... など）は出さない。絞り込みは ?bc= で行う
+            'rewrite'      => false,
             'hierarchical' => true, // ← trueでカテゴリータイプ
             'show_in_rest' => true, // ← Gutenberg対応
         )
@@ -901,6 +913,8 @@ function create_books_taxonomies() {
                 'add_new_item'  => '新規タグを追加',
             ),
             'public'       => true,
+            'publicly_queryable' => false, // 一覧ページ（/books_category/... など）は出さない。絞り込みは ?bc= で行う
+            'rewrite'      => false,
             'hierarchical' => false, // ← falseでタグタイプ
             'show_in_rest' => true,
         )
@@ -923,6 +937,8 @@ function create_news_taxonomies() {
                 'add_new_item'  => '新規カテゴリーを追加',
             ),
             'public'       => true,
+            'publicly_queryable' => false, // 一覧ページ（/books_category/... など）は出さない。絞り込みは ?bc= で行う
+            'rewrite'      => false,
             'hierarchical' => true, // ← trueでカテゴリータイプ
             'show_in_rest' => true, // ← Gutenberg対応
         )
@@ -941,6 +957,8 @@ function create_news_taxonomies() {
                 'add_new_item'  => '新規タグを追加',
             ),
             'public'       => true,
+            'publicly_queryable' => false, // 一覧ページ（/books_category/... など）は出さない。絞り込みは ?bc= で行う
+            'rewrite'      => false,
             'hierarchical' => false, // ← falseでタグタイプ
             'show_in_rest' => true,
         )
