@@ -1,6 +1,12 @@
 <?php
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('rakicompany-style', get_theme_file_uri('assets/css/style.css'), [], wp_get_theme()->get('Version'));
+    $style_path = get_theme_file_path('assets/css/style.css');
+    wp_enqueue_style(
+        'rakicompany-style',
+        get_theme_file_uri('assets/css/style.css'),
+        [],
+        file_exists($style_path) ? filemtime($style_path) : wp_get_theme()->get('Version')
+    );
 });
 
 
@@ -9,13 +15,27 @@ add_action('enqueue_block_editor_assets', function () {
 });
 
 add_action( 'wp_enqueue_scripts', function() {
+  $script_path = get_theme_file_path( '/assets/js/main.js' );
   wp_enqueue_script(
       'fix-nav-animation',
       get_theme_file_uri( '/assets/js/main.js' ),
       array(),
-      wp_get_theme()->get( 'Version' ),
+      file_exists( $script_path ) ? filemtime( $script_path ) : wp_get_theme()->get( 'Version' ),
       true
   );
+
+  if ( is_front_page() ) {
+    $image_uri = get_theme_file_uri( '/assets/image' );
+    wp_localize_script( 'fix-nav-animation', 'rakiFv', array(
+      'images' => array(
+        $image_uri . '/1.webp',
+        $image_uri . '/2.webp',
+        $image_uri . '/3.webp',
+        $image_uri . '/4.webp',
+        $image_uri . '/5.webp',
+      ),
+    ) );
+  }
 } );
 
 add_filter('body_class', function ($classes) {
@@ -24,6 +44,115 @@ add_filter('body_class', function ($classes) {
     }
     return $classes;
 });
+
+// ファビコン / Apple Touch Icon（透明背景・Momo Signature の R／ダークモードは白）
+remove_action( 'wp_head', 'wp_site_icon', 99 );
+add_action( 'wp_head', function () {
+  $icon = static function ( $relative, $sizes = '', $media = '' ) {
+    $path = get_theme_file_path( $relative );
+    if ( ! is_readable( $path ) ) {
+      return;
+    }
+    $href = get_theme_file_uri( $relative ) . '?v=' . filemtime( $path );
+    $attrs = ' rel="icon" href="' . esc_url( $href ) . '"';
+    if ( $sizes !== '' ) {
+      $attrs .= ' sizes="' . esc_attr( $sizes ) . '"';
+    }
+    if ( $media !== '' ) {
+      $attrs .= ' media="' . esc_attr( $media ) . '"';
+    }
+    echo '<link' . $attrs . '>' . "\n";
+  };
+
+  $icon( 'assets/image/favicon-32.png', '32x32', '(prefers-color-scheme: light)' );
+  $icon( 'assets/image/favicon-512.png', '192x192', '(prefers-color-scheme: light)' );
+  $icon( 'assets/image/favicon-32-dark.png', '32x32', '(prefers-color-scheme: dark)' );
+  $icon( 'assets/image/favicon-512-dark.png', '192x192', '(prefers-color-scheme: dark)' );
+  // フォールバック（media未対応ブラウザ向け）
+  $icon( 'assets/image/favicon-32.png', '32x32' );
+
+  $apple_path = get_theme_file_path( 'assets/image/apple-touch-icon.png' );
+  if ( is_readable( $apple_path ) ) {
+    $apple = get_theme_file_uri( 'assets/image/apple-touch-icon.png' ) . '?v=' . filemtime( $apple_path );
+    echo '<link rel="apple-touch-icon" href="' . esc_url( $apple ) . '">' . "\n";
+  }
+}, 2 );
+
+// SEO SIMPLE PACK のデフォルト OGP 画像が未設定ならテーマの OGP を使う
+add_filter( 'ssp_output_og_image', function ( $image ) {
+  if ( ! empty( $image ) ) {
+    return $image;
+  }
+  return get_theme_file_uri( 'assets/image/ogp-1200x630.png' );
+} );
+
+// アイキャッチ画像の表示位置（フォーカルポイント）：投稿編集画面のアイキャッチ欄で選ぶ
+// 値は raki_thumb_focal に { x, y }（0〜1）で保存し、切り抜き表示（object-fit: cover）の中心にする
+add_action( 'init', function () {
+  foreach ( get_post_types_by_support( 'thumbnail' ) as $post_type ) {
+    if ( strpos( $post_type, 'attachment' ) === 0 ) {
+      continue;
+    }
+    // REST（ブロックエディター）で meta を読み書きするのに必要
+    add_post_type_support( $post_type, 'custom-fields' );
+    register_post_meta( $post_type, 'raki_thumb_focal', array(
+      'type'          => 'object',
+      'single'        => true,
+      'auth_callback' => function ( $allowed, $meta_key, $post_id ) {
+        return current_user_can( 'edit_post', $post_id );
+      },
+      'show_in_rest'  => array(
+        'schema' => array(
+          'type'                 => 'object',
+          'properties'           => array(
+            'x' => array( 'type' => 'number', 'minimum' => 0, 'maximum' => 1 ),
+            'y' => array( 'type' => 'number', 'minimum' => 0, 'maximum' => 1 ),
+          ),
+          'additionalProperties' => false,
+        ),
+      ),
+    ) );
+  }
+}, 20 );
+
+add_action( 'enqueue_block_editor_assets', function () {
+  $path = get_theme_file_path( 'assets/js/editor-thumb-focal.js' );
+  wp_enqueue_script(
+    'raki-editor-thumb-focal',
+    get_theme_file_uri( 'assets/js/editor-thumb-focal.js' ),
+    array( 'wp-components', 'wp-data', 'wp-element', 'wp-hooks', 'wp-editor', 'wp-core-data' ),
+    file_exists( $path ) ? filemtime( $path ) : null,
+    true
+  );
+} );
+
+// 表示位置が中央以外なら、アイキャッチの img に object-position を付ける
+function raki_thumb_object_position( $post_id ) {
+  $focal = get_post_meta( $post_id, 'raki_thumb_focal', true );
+  if ( ! is_array( $focal ) || ! isset( $focal['x'], $focal['y'] ) ) {
+    return '';
+  }
+  $x = max( 0, min( 100, round( (float) $focal['x'] * 100 ) ) );
+  $y = max( 0, min( 100, round( (float) $focal['y'] * 100 ) ) );
+  if ( $x == 50 && $y == 50 ) {
+    return '';
+  }
+  return sprintf( 'object-position:%s%% %s%%;', $x, $y );
+}
+
+add_filter( 'post_thumbnail_html', function ( $html, $post_id ) {
+  $position = raki_thumb_object_position( $post_id );
+  if ( $position === '' || $html === '' ) {
+    return $html;
+  }
+  $tags = new WP_HTML_Tag_Processor( $html );
+  if ( $tags->next_tag( 'img' ) ) {
+    $style = rtrim( trim( (string) $tags->get_attribute( 'style' ) ), ';' );
+    $tags->set_attribute( 'style', ( $style !== '' ? $style . ';' : '' ) . $position );
+    $html = $tags->get_updated_html();
+  }
+  return $html;
+}, 5, 2 );
 
 // 固定ページでも抜粋欄を使えるようにする
 add_post_type_support( 'page', 'excerpt' );
@@ -80,22 +209,103 @@ add_filter( 'render_block', function ( $html, $block ) {
   return $tags->get_updated_html();
 }, 10, 2 );
 
-// Online contents All（著者アーカイブ）：1ページ20件、?oc=カテゴリスラッグで絞り込み
+// Online contents（All＝投稿ページ /online-contents/ ・カテゴリ）：投稿日新しい順・1ページ20件
+// ?oc=カテゴリスラッグで All 内をカテゴリ絞り込み
+// 投稿ページは「設定 → 表示設定 → 投稿ページ」で固定ページ online-contents を指定する
 add_filter( 'query_vars', function ( $vars ) {
   $vars[] = 'oc';
   return $vars;
 } );
 
+// Online contents All の URL（投稿ページが未設定ならトップ）
+function raki_online_contents_url() {
+  $page_id = (int) get_option( 'page_for_posts' );
+  return $page_id ? get_permalink( $page_id ) : home_url( '/' );
+}
+
 add_action( 'pre_get_posts', function ( $query ) {
-  if ( is_admin() || ! $query->is_main_query() || ! $query->is_author() ) {
+  if ( is_admin() || ! $query->is_main_query() ) {
     return;
   }
+
+  $is_online_all = $query->is_home();
+  $is_online_cat = $query->is_category();
+  if ( ! $is_online_all && ! $is_online_cat ) {
+    return;
+  }
+
   $query->set( 'post_type', 'post' );
   $query->set( 'posts_per_page', 20 );
-  $online_cat = sanitize_title( (string) $query->get( 'oc' ) );
-  if ( $online_cat ) {
-    $query->set( 'category_name', $online_cat );
+  $query->set( 'orderby', 'date' );
+  $query->set( 'order', 'DESC' );
+
+  if ( $is_online_all ) {
+    $online_cat = sanitize_title( (string) $query->get( 'oc' ) );
+    if ( $online_cat ) {
+      $query->set( 'category_name', $online_cat );
+    }
   }
+} );
+
+// 投稿ページはテーマの block-templates/home-online-contents.html で表示する
+// （サイトエディターに中身が空の「ブログホーム」テンプレートが残っていても、そちらを使わない）
+add_filter( 'home_template_hierarchy', function ( $templates ) {
+  array_unshift( $templates, 'home-online-contents' );
+  return $templates;
+} );
+
+// 旧 URL（著者アーカイブ /author/{ユーザー名}/）は Online contents へ 301 転送する
+// ログイン名が URL に出ないよう、著者アーカイブ自体は使わない
+add_action( 'template_redirect', function () {
+  if ( ! is_author() ) {
+    return;
+  }
+  $url   = raki_online_contents_url();
+  $paged = (int) get_query_var( 'paged' );
+  if ( $paged > 1 ) {
+    $url = user_trailingslashit( trailingslashit( $url ) . 'page/' . $paged );
+  }
+  $online_cat = sanitize_title( (string) get_query_var( 'oc' ) );
+  if ( $online_cat ) {
+    $url = add_query_arg( 'oc', $online_cat, $url );
+  }
+  wp_safe_redirect( $url, 301 );
+  exit;
+} );
+
+// ログインしていない人には REST API のユーザー一覧・ユーザー情報を出さない
+add_filter( 'rest_endpoints', function ( $endpoints ) {
+  if ( is_user_logged_in() ) {
+    return $endpoints;
+  }
+  foreach ( array_keys( $endpoints ) as $route ) {
+    if ( strpos( $route, '/wp/v2/users' ) === 0 ) {
+      unset( $endpoints[ $route ] );
+    }
+  }
+  return $endpoints;
+} );
+
+// 投稿（オンラインコンテンツ）：コメント・トラックバック不可
+add_action( 'init', function () {
+  remove_post_type_support( 'post', 'comments' );
+  remove_post_type_support( 'post', 'trackbacks' );
+}, 20 );
+
+add_filter( 'comments_open', function ( $open, $post_id ) {
+  return get_post_type( $post_id ) === 'post' ? false : $open;
+}, 10, 2 );
+
+add_filter( 'pings_open', function ( $open, $post_id ) {
+  return get_post_type( $post_id ) === 'post' ? false : $open;
+}, 10, 2 );
+
+add_filter( 'option_default_comment_status', function () {
+  return 'closed';
+} );
+
+add_filter( 'option_default_ping_status', function () {
+  return 'closed';
 } );
 
 // 広告記事一覧：1ページ20件
@@ -104,6 +314,16 @@ add_action( 'pre_get_posts', function ( $query ) {
     return;
   }
   $query->set( 'posts_per_page', 20 );
+} );
+
+// 著書一覧：全件表示＋投稿日が新しい順
+add_action( 'pre_get_posts', function ( $query ) {
+  if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( 'books' ) ) {
+    return;
+  }
+  $query->set( 'posts_per_page', -1 );
+  $query->set( 'orderby', 'date' );
+  $query->set( 'order', 'DESC' );
 } );
 
 // 紙媒体記事：媒体名・号・PDF（PDF は後から追加できる）
@@ -254,6 +474,7 @@ add_filter( 'render_block', function ( $html, $block ) {
     return $html;
   }
   $types = array(
+    '/online-contents/' => 'post',
     '/author/'        => 'post',
     '/advertisement/' => 'advertisement',
     '/paper-media/'   => 'paper',
@@ -269,12 +490,16 @@ add_filter( 'render_block', function ( $html, $block ) {
 }, 10, 2 );
 
 add_shortcode( 'raki_online_filter', function () {
-  $base    = get_author_posts_url( (int) get_queried_object_id() );
-  $current = sanitize_title( (string) get_query_var( 'oc' ) );
+  $terms = get_categories( array( 'hide_empty' => true, 'exclude' => array( (int) get_option( 'default_category' ) ) ) );
+  return raki_filter_buttons( raki_online_contents_url(), 'oc', $terms );
+} );
+
+// カテゴリ切り替えボタン（All ＋ 各カテゴリ。$var はクエリ文字列のキー）
+function raki_filter_buttons( $base, $var, $terms ) {
+  $current = sanitize_title( (string) get_query_var( $var ) );
   $items   = array( array( 'All', $base, $current === '' ) );
-  $terms   = get_categories( array( 'hide_empty' => true, 'exclude' => array( (int) get_option( 'default_category' ) ) ) );
   foreach ( $terms as $term ) {
-    $items[] = array( $term->name, add_query_arg( 'oc', $term->slug, $base ), $current === $term->slug );
+    $items[] = array( $term->name, add_query_arg( $var, $term->slug, $base ), $current === $term->slug );
   }
 
   $html = '<ul class="c-filter">';
@@ -287,7 +512,66 @@ add_shortcode( 'raki_online_filter', function () {
     );
   }
   return $html . '</ul>';
+}
+
+// 著書一覧（/books/）：?bc=著書カテゴリーのスラッグ で絞り込み
+add_filter( 'query_vars', function ( $vars ) {
+  $vars[] = 'bc';
+  return $vars;
 } );
+
+function raki_books_category_tax_query() {
+  $slug = sanitize_title( (string) get_query_var( 'bc' ) );
+  if ( $slug === '' ) {
+    return array();
+  }
+  return array( array( 'taxonomy' => 'books_category', 'field' => 'slug', 'terms' => $slug ) );
+}
+
+add_action( 'pre_get_posts', function ( $query ) {
+  if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( 'books' ) ) {
+    return;
+  }
+  $tax_query = raki_books_category_tax_query();
+  if ( $tax_query ) {
+    $query->set( 'tax_query', $tax_query );
+  }
+}, 20 );
+
+// 「メインクエリを継承」していない Query ループでも絞り込みが効くように
+add_filter( 'query_loop_block_query_vars', function ( $vars ) {
+  if ( ! is_post_type_archive( 'books' ) || ( $vars['post_type'] ?? '' ) !== 'books' ) {
+    return $vars;
+  }
+  $tax_query = raki_books_category_tax_query();
+  if ( $tax_query ) {
+    $vars['tax_query'] = $tax_query;
+  }
+  return $vars;
+} );
+
+// 著書一覧の Query ループの直前にカテゴリボタンを出す（テンプレートはサイトエディター側でも可）
+// 一覧には p-online-results を付け、Online contents と同じ JS で切り替える
+add_filter( 'render_block_core/query', function ( $html, $block ) {
+  static $done = false;
+  $query = $block['attrs']['query'] ?? array();
+  $is_books_list = ! empty( $query['inherit'] ) || ( $query['postType'] ?? '' ) === 'books';
+  if ( $done || is_admin() || ! is_post_type_archive( 'books' ) || ! $is_books_list ) {
+    return $html;
+  }
+  $terms = get_terms( array( 'taxonomy' => 'books_category', 'hide_empty' => true ) );
+  if ( is_wp_error( $terms ) || ! $terms ) {
+    return $html;
+  }
+  $done = true;
+
+  $tags = new WP_HTML_Tag_Processor( $html );
+  if ( $tags->next_tag() ) {
+    $tags->add_class( 'p-online-results' );
+    $html = $tags->get_updated_html();
+  }
+  return raki_filter_buttons( get_post_type_archive_link( 'books' ), 'bc', $terms ) . $html;
+}, 10, 2 );
 
 add_shortcode( 'raki_pagenavi', function () {
   if ( ! function_exists( 'wp_pagenavi' ) ) {

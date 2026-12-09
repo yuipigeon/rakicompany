@@ -6,7 +6,9 @@
     font-size: 1rem;
   }
 
+  .wp-block-post-template,
   .wp-block-post-template.columns-4,
+  .wp-block-query > ul,
   .wp-block-query ul.columns-4 {
     display: grid !important;
     margin: 0 auto;
@@ -15,15 +17,17 @@
     grid-template-columns: 1fr 1fr 1fr 1fr !important;
     grid-gap: 2rem;
     width: clamp(720px, 55%, 50rem);
+    max-width: 100%;
+    box-sizing: border-box;
 
     @include tab {
       grid-template-columns: 1fr 1fr !important;
-      width: 65%;
+      width: 86%;
       grid-gap: 3rem;
     }
     @include sp {
       grid-template-columns: 1fr !important;
-      width: 80%;
+      width: 92%;
     }
   }
 
@@ -123,9 +127,9 @@
   }
 }
 
-// オンラインコンテンツ一覧（/author/{nicename}/ と /category/{slug}/）
-// サイトエディターの著者テンプレートでも、フロント .p-posts と同じ見た目にする
-.author,
+// オンラインコンテンツ一覧（/online-contents/ ＝投稿ページ と /category/{slug}/）
+// 投稿ページのテンプレートでも、フロント .p-posts と同じ見た目にする
+.blog,
 .category,
 .post-type-archive-advertisement,
 .post-type-archive-paper {
@@ -176,13 +180,14 @@
   margin: 0 auto 3rem;
   padding: 0;
   width: clamp(720px, 55%, 50rem);
+  max-width: 100%;
   list-style: none;
 
   @include tab {
     width: 65%;
   }
   @include sp {
-    width: 80%;
+    width: 92%;
   }
 
   li {
@@ -198,10 +203,13 @@
     color: $color-black;
     font-size: 0.875rem;
     text-decoration: none;
-    transition: all 0.3s ease-out;
+    background-image: none;
+    transition: background-color 0.3s ease-out, color 0.3s ease-out;
 
     &:hover,
     &.is-active {
+      background-image: none;
+      background-size: auto;
       background-color: $color-black;
       color: $color-white;
     }

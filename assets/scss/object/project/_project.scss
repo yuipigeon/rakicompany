@@ -36,7 +36,11 @@
     left: 50%;
     transform: translate(-50%, 0);
     word-break: normal;
+    @include tab{
+      top: 47%;
   }
+  }
+ 
 }
 
 // 翻訳時：h4+pを1グループとして上下中央に配置。長くなったら上下余白が均等に縮む

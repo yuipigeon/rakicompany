@@ -4,7 +4,7 @@
 $card: ".p-posts.columns-4 > li",
   ".home .p-ad-posts .wp-block-post",
   ".home .p-query .wp-block-post",
-  ".author .wp-block-post",
+  ".blog .wp-block-post",
   ".category .wp-block-post",
   ".post-type-archive-advertisement .wp-block-post",
   ".post-type-archive-books .wp-block-post";
@@ -47,7 +47,7 @@ $card: ".p-posts.columns-4 > li",
 // 写真カード（Online contents・Advertisement）は画像の枠ごと、Books は画像だけを拡大する
 .p-posts.columns-4 > li:hover .wp-block-latest-posts__featured-image,
 .home .p-ad-posts .wp-block-post:hover .wp-block-post-featured-image,
-.author .wp-block-post:hover .wp-block-post-featured-image,
+.blog .wp-block-post:hover .wp-block-post-featured-image,
 .category .wp-block-post:hover .wp-block-post-featured-image,
 .post-type-archive-advertisement .wp-block-post:hover .wp-block-post-featured-image {
   transform: scale(1.1);

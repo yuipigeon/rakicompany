@@ -198,29 +198,22 @@ header {
       text-align: left;
     }
 
-    /* 全項目共通：左に文言列、右にくの字列（空でも確保して文字頭を揃える） */
     .wp-block-navigation__responsive-container-content
       .wp-block-navigation-item {
-      display: grid !important;
-      grid-template-columns: minmax(0, 1fr) 1.75rem;
-      align-items: center !important;
-      justify-items: start;
-      column-gap: 0.75rem;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
       width: 100% !important;
       text-align: left;
       box-sizing: border-box;
-      flex-direction: unset !important;
     }
 
     .wp-block-navigation__responsive-container-content
       .wp-block-navigation-item
       > a.wp-block-navigation-item__content {
-      grid-column: 1;
-      grid-row: 1;
       width: 100%;
       text-align: left !important;
       justify-content: flex-start !important;
-      justify-self: stretch;
     }
 
     .wp-block-navigation__responsive-container-content
@@ -230,50 +223,16 @@ header {
       min-width: 0;
     }
 
-    /* くの字は右列 */
-    .wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle {
-      grid-column: 2;
-      grid-row: 1;
-      display: inline-flex !important;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      width: 1.75rem !important;
-      height: 1.75rem !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      overflow: visible;
-      justify-self: end;
-      background: transparent;
-      border: none;
-      color: inherit;
-      cursor: pointer;
-
-      svg {
-        display: none !important;
-      }
-
-      &::after {
-        content: "";
-        width: 7px;
-        height: 7px;
-        border-right: 1.5px solid currentColor;
-        border-bottom: 1.5px solid currentColor;
-        transform: rotate(45deg);
-        transition: transform 0.3s ease;
-      }
-
-      &[aria-expanded="true"]::after {
-        transform: rotate(225deg);
-      }
+    /* 全項目見えるのでくの字トグルは不要 */
+    .wp-block-navigation__submenu-icon,
+    .wp-block-navigation-submenu__toggle {
+      display: none !important;
     }
 
-    /* サブメニュー：下へ全幅展開 */
+    /* サブメニューは常時表示＋頭を一段下げて階層を示す */
     .wp-block-navigation__responsive-container-content
       .has-child
       .wp-block-navigation__submenu-container {
-      grid-column: 1 / -1;
-      grid-row: 2;
       position: static !important;
       left: auto !important;
       right: auto !important;
@@ -285,30 +244,16 @@ header {
       width: 100% !important;
       min-width: 0 !important;
       height: auto !important;
-      max-height: 0 !important;
-      opacity: 0 !important;
-      visibility: hidden !important;
-      overflow: hidden !important;
-      border: none !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.35s ease,
-        visibility 0.3s ease;
-      pointer-events: none;
-      text-align: left;
-      gap: 0.35rem !important;
-    }
-
-    .wp-block-navigation__responsive-container-content
-      .has-child
-      .wp-block-navigation-submenu__toggle[aria-expanded="true"]
-      ~ .wp-block-navigation__submenu-container {
-      max-height: 12rem !important;
+      max-height: none !important;
       opacity: 1 !important;
       visibility: visible !important;
-      padding-top: 0.5rem !important;
-      padding-left: 0 !important;
+      overflow: visible !important;
+      border: none !important;
+      padding: 0.35rem 0 0 1.25rem !important;
+      margin: 0 !important;
       pointer-events: auto;
+      text-align: left;
+      gap: 0.35rem !important;
     }
 
     .wp-block-navigation__responsive-container-content
@@ -317,7 +262,6 @@ header {
       > .wp-block-navigation-item {
       display: block !important;
       width: 100%;
-      grid-template-columns: none;
     }
 
     .wp-block-navigation__responsive-container-content
@@ -329,6 +273,8 @@ header {
       justify-content: flex-start;
       text-align: left;
       width: 100%;
+      font-size: 0.95em;
+      opacity: 0.9;
     }
   }
 }

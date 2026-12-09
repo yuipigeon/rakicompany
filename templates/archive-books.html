@@ -1,5 +1,47 @@
 <!-- wp:template-part {"slug":"header","theme":"rakicompany","tagName":"header"} /-->
+
 <!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<!-- wp:post-content /-->
+<main class="wp-block-group"><!-- wp:spacer {"height":"var:preset|spacing|large","className":"u-margin__112"} -->
+<div style="height:var(--wp--preset--spacing--large)" aria-hidden="true" class="wp-block-spacer u-margin__112"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"textAlign":"center","level":3,"style":{"elements":{"link":{"color":{"text":"var:preset|color|primary"}}}},"textColor":"primary"} -->
+<h3 class="wp-block-heading has-text-align-center has-primary-color has-text-color has-link-color">Books All</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"textAlign":"center","level":3,"style":{"typography":{"fontSize":"24px"},"elements":{"link":{"color":{"text":"var:preset|color|primary"}}}},"textColor":"primary"} -->
+<h3 class="wp-block-heading has-text-align-center has-primary-color has-text-color has-link-color" style="font-size:24px">- 全ての書籍 -</h3>
+<!-- /wp:heading -->
+
+<!-- wp:spacer {"height":"var:preset|spacing|large","className":"u-margin__112"} -->
+<div style="height:var(--wp--preset--spacing--large)" aria-hidden="true" class="wp-block-spacer u-margin__112"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:query {"queryId":41,"query":{"perPage":100,"pages":0,"offset":0,"postType":"books","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true}} -->
+<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"grid","columnCount":4}} -->
+<!-- wp:group {"className":"p-query__books-item","layout":{"type":"flex","orientation":"vertical"}} -->
+<div class="wp-block-group p-query__books-item"><!-- wp:post-featured-image {"isLink":true} /-->
+
+<!-- wp:post-title {"isLink":true,"fontSize":"small"} /--></div>
 <!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"align":"center"} -->
+<p class="has-text-align-center">著書はまだありません。</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query -->
+
+<!-- wp:buttons {"className":"c-more","style":{"border":{"width":"0px","style":"none"}},"layout":{"type":"flex","justifyContent":"right"}} -->
+<div class="wp-block-buttons c-more" style="border-style:none;border-width:0px"><!-- wp:button {"className":"is-style-outline","style":{"spacing":{"padding":{"left":"20px","right":"20px","top":"5px","bottom":"5px"}}}} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/" style="padding-top:5px;padding-right:20px;padding-bottom:5px;padding-left:20px">home</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:spacer {"height":"var:preset|spacing|large","className":"u-margin__112"} -->
+<div style="height:var(--wp--preset--spacing--large)" aria-hidden="true" class="wp-block-spacer u-margin__112"></div>
+<!-- /wp:spacer --></main>
+<!-- /wp:group -->
+
 <!-- wp:template-part {"slug":"footer","theme":"rakicompany","tagName":"footer"} /-->

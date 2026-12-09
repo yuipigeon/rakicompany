@@ -20,6 +20,11 @@
     display: block !important;
   }
 
+  // カテゴリボタン：グリッドのグループ内で margin: 0 にされるので、Online contents All と同じ配置に戻す
+  .c-filter {
+    margin: 0 auto 4.5rem;
+  }
+
   .p-query__books-item {
     display: flex;
     flex-direction: column;

@@ -35,32 +35,95 @@ header {
     display: flex !important;  
     width: 100%;
   }
+  @include sp-tab {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    width: 100%;
+    position: relative;
+  }
   @include sp{
     width: 100%;
+  }
+
+  .c-title.alignfull,
+  .c-title {
+    @include sp-tab {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: calc(100% - 3.5rem);
+      width: auto !important;
+      margin-inline: 0 !important;
+
+      > h1.wp-block-heading {
+        white-space: nowrap;
+        padding-left: 0 !important;
+        line-height: 1.15;
+
+        &:first-child {
+          font-size: clamp(1.15rem, 5.2vw, 1.75rem) !important;
+        }
+
+        &:last-child {
+          font-size: clamp(0.95rem, 4.2vw, 1.25rem) !important;
+        }
+      }
+    }
   }
 
   nav {
     @media screen and (min-width: ($tab + 1px)) {
       margin-right: 4rem;
     }
+
+    @include sp-tab {
+      flex: 0 0 auto;
+      width: auto !important;
+      max-width: none !important;
+      margin: 0 !important;
+      margin-left: auto !important;
+      padding: 0 !important;
+      align-self: flex-start;
+      position: relative;
+      z-index: 100002;
+    }
   }
 
   .wp-block-navigation__responsive-container-open {
     @include sp-tab {
-      height: 100%;
-      width: 48px;
+      position: relative;
+      z-index: 100002;
+      display: flex;
+      align-items: center;
       justify-content: center;
+      width: 48px;
+      height: 48px;
+      margin: 0 !important;
+      padding: 0;
     }
     svg {
       width: 20px;
-      height: 48px;
+      height: 20px;
     }
+
+    /* メニュー開時はばつと重ならないよう非表示 */
+    &[aria-expanded="true"] {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  }
+
+  &:has(.wp-block-navigation__responsive-container.is-menu-open)
+    .wp-block-navigation__responsive-container-open {
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 
   /* ばつボタンもハンバーガーと同じ見た目サイズに */
   .wp-block-navigation__responsive-container-close {
     position: fixed;
-    z-index: 100001;
+    z-index: 100003;
     display: flex;
     align-items: center;
     justify-content: center;

@@ -54,6 +54,84 @@ const DRAWER_MAX_WIDTH = 599;
   window.addEventListener("load", setHeaderHeight);
 })();
 
+////////////////////////////////////////////////////////
+// FV背景：1.webp〜5.webp を5秒ごとにクロスフェード
+////////////////////////////////////////////////////////
+(function () {
+  const images = window.rakiFv && Array.isArray(window.rakiFv.images)
+    ? window.rakiFv.images.filter(Boolean)
+    : [];
+  if (images.length < 2) return;
+
+  const cover = document.querySelector(
+    ".is-frontend .wp-block-cover:has(.p-news)"
+  );
+  if (!cover) return;
+
+  const slider = document.createElement("ul");
+  slider.className = "p-fv-slider";
+  slider.setAttribute("aria-hidden", "true");
+
+  images.forEach((src, index) => {
+    const slide = document.createElement("li");
+    slide.className = "p-fv-slider__slide" + (index === 0 ? " is-active" : "");
+
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    img.decoding = "async";
+    if (index === 0) {
+      img.fetchPriority = "high";
+    } else {
+      img.loading = "lazy";
+    }
+
+    slide.appendChild(img);
+    slider.appendChild(slide);
+  });
+
+  cover.insertBefore(slider, cover.firstChild);
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const slides = Array.from(slider.children);
+  const holdMs = 5000;
+  const fadeMs = 2000;
+  let current = 0;
+  let stepTimer = null;
+
+  slider.style.setProperty("--fv-fade", `${fadeMs}ms`);
+  slides.forEach((slide) => {
+    slide.style.transition = `opacity var(--fv-fade) cubic-bezier(0.45, 0, 0.55, 1)`;
+  });
+
+  const clearStepTimer = () => {
+    if (stepTimer !== null) {
+      window.clearTimeout(stepTimer);
+      stepTimer = null;
+    }
+  };
+
+  const advance = () => {
+    const next = (current + 1) % slides.length;
+    const currentSlide = slides[current];
+    const nextSlide = slides[next];
+
+    nextSlide.style.zIndex = "1";
+    currentSlide.style.zIndex = "0";
+    nextSlide.classList.add("is-active");
+    currentSlide.classList.remove("is-active");
+    current = next;
+
+    clearStepTimer();
+    stepTimer = window.setTimeout(advance, holdMs);
+  };
+
+  stepTimer = window.setTimeout(advance, holdMs);
+})();
+
 let lockedScrollY = 0;
 let isScrollLocked = false;
 
@@ -266,6 +344,25 @@ window.addEventListener("resize", closeDrawerIfDesktop);
   refresh();
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", refresh);
+})();
+
+// 600px以下：スクロール開始でハンバーガー上余白を消す用クラス
+(function () {
+  const mq = window.matchMedia("(max-width: 600px)");
+  const syncScrolledSp = () => {
+    document.documentElement.classList.toggle(
+      "is-scrolled-sp",
+      mq.matches && window.scrollY > 0
+    );
+  };
+  syncScrolledSp();
+  window.addEventListener("scroll", syncScrolledSp, { passive: true });
+  window.addEventListener("resize", syncScrolledSp);
+  if (typeof mq.addEventListener === "function") {
+    mq.addEventListener("change", syncScrolledSp);
+  } else if (typeof mq.addListener === "function") {
+    mq.addListener(syncScrolledSp);
+  }
 })();
 
 // ばつボタンをハンバーガーと同じ位置に合わせる
@@ -602,6 +699,57 @@ window.addEventListener("resize", closeDrawerIfDesktop);
     }
   };
 
+  const clearGtStoredLanguage = (defaultLang) => {
+    try {
+      localStorage.removeItem("__GT_TRANSLATE_LANGS");
+      localStorage.removeItem("gt_lang");
+    } catch (error) {
+      // Storage unavailable; cookie removal and reload are still attempted.
+    }
+
+    try {
+      sessionStorage.removeItem("__GT_TRANSLATE_LANGS");
+      sessionStorage.removeItem("gt_lang");
+    } catch (error) {
+      // Storage unavailable; cookie removal and reload are still attempted.
+    }
+
+    if (window.__GT_TRANSLATE_LANGS && typeof window.__GT_TRANSLATE_LANGS === "object") {
+      try {
+        window.__GT_TRANSLATE_LANGS.tgtLang = defaultLang;
+      } catch (error) {
+        // Ignore object mutation errors.
+      }
+    }
+  };
+
+  const getLinkTargetLanguage = (link) => {
+    if (!link) return null;
+
+    const dataLang =
+      link.getAttribute("data-gt-lang") ||
+      link.getAttribute("data-lang") ||
+      link.dataset.gtLang ||
+      link.dataset.lang;
+
+    if (dataLang) {
+      return dataLang.toLowerCase();
+    }
+
+    const href = link.getAttribute("href") || "";
+    const hrefMatch = href.match(/\/(?:auto|[a-z-]+)\/([a-z-]+)(?:$|[/?#&])/i);
+    if (hrefMatch && hrefMatch[1]) {
+      return hrefMatch[1].toLowerCase();
+    }
+
+    const text = (link.textContent || "").trim().toLowerCase();
+    if (text === "ja" || text === "jp" || text.includes("japanese") || text.includes("日本語")) {
+      return "ja";
+    }
+
+    return null;
+  };
+
   const isTranslated = (defaultLang) => {
     const html = document.documentElement;
     if (
@@ -618,16 +766,18 @@ window.addEventListener("resize", closeDrawerIfDesktop);
   document.addEventListener(
     "click",
     (event) => {
-      const link = event.target.closest("a[data-gt-lang]");
+      const link = event.target.closest("a");
       if (!link) return;
 
       const defaultLang = getDefaultLanguage();
-      if (link.getAttribute("data-gt-lang") !== defaultLang) return;
+      const targetLang = getLinkTargetLanguage(link);
+      if (targetLang !== defaultLang) return;
       if (!isTranslated(defaultLang)) return;
 
       event.preventDefault();
       event.stopImmediatePropagation();
       clearGoogTransCookie();
+      clearGtStoredLanguage(defaultLang);
       location.reload();
     },
     true
