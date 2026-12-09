@@ -3078,4 +3078,50 @@ header .c-title a:hover {
   }
 }
 
+/* 言語の切り替え（画面の左下） */
+.p-lang-switch {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 14px 18px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  font-family: "M PLUS 1p", Noto Sans JP, MyYuGothicM, YuGothic, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", Meiryo, Verdana, arial, helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+@media screen and (max-width: 768px) {
+  .p-lang-switch {
+    left: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}
+.p-lang-switch__item {
+  color: #3e3e3e;
+  text-decoration: none;
+  background-image: none;
+}
+.p-lang-switch a.p-lang-switch__item {
+  opacity: 0.45;
+  transition: opacity 0.3s ease-out;
+}
+.p-lang-switch a.p-lang-switch__item:hover, .p-lang-switch a.p-lang-switch__item:focus-visible {
+  opacity: 1;
+}
+.p-lang-switch__item.is-current {
+  font-weight: 700;
+}
+.p-lang-switch__sep {
+  color: #3e3e3e;
+  opacity: 0.3;
+}
+
 /*# sourceMappingURL=style.css.map */

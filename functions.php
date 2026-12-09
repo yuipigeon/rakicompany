@@ -1,4 +1,6 @@
 <?php
+// 英語版（Polylang）まわり
+require_once get_theme_file_path( "inc/i18n.php" );
 add_action('wp_enqueue_scripts', function () {
     $style_path = get_theme_file_path('assets/css/style.css');
     wp_enqueue_style(
@@ -514,10 +516,11 @@ function raki_paper_groups() {
     'orderby'        => array( 'menu_order' => 'ASC', 'date' => 'DESC' ),
   ) );
   foreach ( $items as $item ) {
-    $media = (string) get_post_meta( $item->ID, 'paper_media', true );
-    $title = get_the_title( $item );
+    // 英語版では英語の媒体名・号・タイトル（空なら日本語）
+    $media = function_exists( 'raki_en_meta' ) ? raki_en_meta( $item->ID, 'paper_media' ) : (string) get_post_meta( $item->ID, 'paper_media', true );
+    $title = html_entity_decode( get_the_title( $item ), ENT_QUOTES, 'UTF-8' );
     $groups[ $media ][] = array(
-      'issue' => (string) get_post_meta( $item->ID, 'paper_issue', true ),
+      'issue' => function_exists( 'raki_en_meta' ) ? raki_en_meta( $item->ID, 'paper_issue' ) : (string) get_post_meta( $item->ID, 'paper_issue', true ),
       // 媒体名だけの記事は、タイトルに媒体名を入れて登録している
       'title' => $title !== $media ? $title : '',
       'pdf'   => wp_get_attachment_url( (int) get_post_meta( $item->ID, 'paper_pdf', true ) ),
@@ -586,7 +589,7 @@ function raki_books_needs_text_cover( $post_id ) {
 }
 
 function raki_books_text_cover_title( $post_id ) {
-  return '<span class="p-text-cover__title">' . esc_html( get_the_title( $post_id ) ) . '</span>';
+  return '<span class="p-text-cover__title">' . esc_html( html_entity_decode( get_the_title( $post_id ), ENT_QUOTES, 'UTF-8' ) ) . '</span>';
 }
 
 add_filter( 'render_block_core/post-featured-image', function ( $html, $block, $instance ) {
@@ -641,7 +644,7 @@ function raki_filter_buttons( $base, $var, $terms ) {
   $current = sanitize_title( (string) get_query_var( $var ) );
   $items   = array( array( 'All', $base, $current === '' ) );
   foreach ( $terms as $term ) {
-    $items[] = array( $term->name, add_query_arg( $var, $term->slug, $base ), $current === $term->slug );
+    $items[] = array( function_exists( "raki_term_label" ) ? raki_term_label( $term ) : $term->name, add_query_arg( $var, $term->slug, $base ), $current === $term->slug );
   }
 
   $html = '<ul class="c-filter">';

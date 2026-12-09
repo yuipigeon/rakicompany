@@ -1,0 +1,52 @@
+@use "../../foundation/global/index" as *;
+
+// 言語の切り替え（画面の左下に浮かせる。GTranslate のフロートと同じ位置・見た目）
+.p-lang-switch {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 14px 18px;
+  background-color: $color-white;
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  font-family: $fontMp;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+
+  @include tab {
+    left: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  &__item {
+    color: $color-black;
+    text-decoration: none;
+    background-image: none;
+  }
+
+  a.p-lang-switch__item {
+    opacity: 0.45;
+    transition: opacity 0.3s ease-out;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  &__item.is-current {
+    font-weight: 700;
+  }
+
+  &__sep {
+    color: $color-black;
+    opacity: 0.3;
+  }
+}
