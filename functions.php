@@ -2,10 +2,10 @@
 // 英語版（Polylang）まわり
 require_once get_theme_file_path( "inc/i18n.php" );
 add_action('wp_enqueue_scripts', function () {
-    $style_path = get_theme_file_path('assets/css/style.css');
+    $style_path = get_theme_file_path('css/style.css');
     wp_enqueue_style(
         'rakicompany-style',
-        get_theme_file_uri('assets/css/style.css'),
+        get_theme_file_uri('css/style.css'),
         [],
         file_exists($style_path) ? filemtime($style_path) : wp_get_theme()->get('Version')
     );

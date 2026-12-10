@@ -36,6 +36,20 @@
    Mixin
    ========================================================================== */
 /* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
+/* ==========================================================================
    Base
    ========================================================================== */
 /**
@@ -54,6 +68,20 @@ body {
    ========================================================================== */
 /**
  * フッターエリアのレイアウト
+ */
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
  */
 /* ==========================================================================
    Header Layout
@@ -157,6 +185,24 @@ body {
 /**
  * サイドバーエリアのレイアウト
  */
+.wp-site-blocks {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .c-more {
   margin: 0.5rem auto 0;
   width: clamp(720px, 55%, 50rem);
@@ -189,6 +235,20 @@ body {
   color: #ffffff;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .c-width {
   width: clamp(720px, 55%, 50rem);
   margin: 0 auto;
@@ -204,6 +264,20 @@ body {
   }
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .c-text__red {
   color: #dd4040;
 }
@@ -217,6 +291,20 @@ body {
   flex-direction: column !important;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 li a {
   height: auto;
   text-decoration: none;
@@ -240,6 +328,20 @@ li a:hover {
   }
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .blog .wp-site-blocks,
 .category .wp-site-blocks,
 .post-type-archive-advertisement .wp-site-blocks,
@@ -358,6 +460,20 @@ li a:hover {
   object-fit: cover;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .home .wp-block-query > ul {
   margin: 0 auto;
   display: grid;
@@ -394,6 +510,20 @@ li a:hover {
   object-fit: cover;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .p-logo {
   width: clamp(720px, 55%, 50rem);
   margin: 0 auto;
@@ -481,6 +611,25 @@ html[lang^=en] .p-logo > p {
   }
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
+header {
+  /* 600px以上：サブメニューもメインと同じ左→右の下線ホバー（テキスト幅のみ） */
+  /* PC：ホバーで表示 */
+  /* スマホ／ドロワー */
+}
 header nav {
   width: 100%;
   max-width: 100%;
@@ -522,9 +671,6 @@ header .wp-block-navigation__responsive-dialog {
   header .wp-block-navigation__responsive-dialog {
     padding-right: 0 !important;
   }
-}
-header {
-  /* 600px以上：サブメニューもメインと同じ左→右の下線ホバー（テキスト幅のみ） */
 }
 @media (min-width: 600px) {
   header .wp-block-navigation__submenu-container > .wp-block-navigation-item {
@@ -569,16 +715,10 @@ header .wp-block-navigation .has-child .wp-block-navigation-submenu__toggle[aria
 header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
   padding-block: 0.625rem;
 }
-header {
-  /* PC：ホバーで表示 */
-}
 @media (min-width: 600px) {
   header .wp-block-navigation-item.has-child:hover > .wp-block-navigation__submenu-container {
     display: block;
   }
-}
-header {
-  /* スマホ／ドロワー */
 }
 @media screen and (max-width: 600px) {
   header .wp-block-navigation__responsive-container {
@@ -667,6 +807,10 @@ header {
   }
 }
 @media screen and (max-width: 600px) {
+  header .wp-block-navigation__responsive-container.is-menu-open {
+    /* 全項目見えるのでくの字トグルは不要 */
+    /* サブメニューは常時表示＋頭を一段下げて階層を示す */
+  }
   header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
     padding-top: 5.5rem !important;
     align-items: center !important;
@@ -701,15 +845,9 @@ header {
     padding-right: 0 !important;
     min-width: 0;
   }
-  header .wp-block-navigation__responsive-container.is-menu-open {
-    /* 全項目見えるのでくの字トグルは不要 */
-  }
   header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-icon,
   header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-submenu__toggle {
     display: none !important;
-  }
-  header .wp-block-navigation__responsive-container.is-menu-open {
-    /* サブメニューは常時表示＋頭を一段下げて階層を示す */
   }
   header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .has-child .wp-block-navigation__submenu-container {
     position: static !important;
@@ -757,6 +895,20 @@ header {
   display: none;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .p-project {
   gap: min(3.3333333333vw, 3rem);
 }
@@ -853,6 +1005,20 @@ html[lang^=en]:not(:lang(ja)) .p-project .wp-block-cover__inner-container p:empt
   }
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .p-profile {
   width: clamp(720px, 55%, 50rem);
   margin: 0 auto;
@@ -1023,6 +1189,20 @@ html[lang^=en]:not(:lang(ja)) .p-project .wp-block-cover__inner-container p:empt
     aspect-ratio: 1/1 !important;
   }
 }
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .p-footer {
   width: clamp(720px, 80%, 100rem);
   margin: 0 auto;
@@ -1176,6 +1356,20 @@ footer .wp-container-core-group-is-layout-fe9cc265 .wp-block-group-is-layout-fle
   gap: 0.5rem;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 /* ヘッダー本体は流す。背景はページ先頭の見た目用 */
 .wp-site-blocks > .wp-block-template-part:has(.site-header) {
   box-sizing: border-box;
@@ -1206,6 +1400,8 @@ header nav.is-nav-fixed {
 header.site-header,
 header {
   display: block !important;
+  /* ばつボタンもハンバーガーと同じ見た目サイズに */
+  /* 600px以下：スクロール開始後はハンバーガーの上余白を消す */
 }
 @media screen and (max-width: 768px) {
   header.site-header,
@@ -1283,6 +1479,10 @@ header {
     z-index: 100002;
   }
 }
+header.site-header .wp-block-navigation__responsive-container-open,
+header .wp-block-navigation__responsive-container-open {
+  /* メニュー開時はばつと重ならないよう非表示 */
+}
 @media screen and (max-width: 600px) {
   header.site-header .wp-block-navigation__responsive-container-open,
   header .wp-block-navigation__responsive-container-open {
@@ -1303,10 +1503,6 @@ header .wp-block-navigation__responsive-container-open svg {
   width: 20px;
   height: 20px;
 }
-header.site-header .wp-block-navigation__responsive-container-open,
-header .wp-block-navigation__responsive-container-open {
-  /* メニュー開時はばつと重ならないよう非表示 */
-}
 header.site-header .wp-block-navigation__responsive-container-open[aria-expanded=true],
 header .wp-block-navigation__responsive-container-open[aria-expanded=true] {
   visibility: hidden !important;
@@ -1316,10 +1512,6 @@ header.site-header:has(.wp-block-navigation__responsive-container.is-menu-open) 
 header:has(.wp-block-navigation__responsive-container.is-menu-open) .wp-block-navigation__responsive-container-open {
   visibility: hidden !important;
   pointer-events: none !important;
-}
-header.site-header,
-header {
-  /* ばつボタンもハンバーガーと同じ見た目サイズに */
 }
 header.site-header .wp-block-navigation__responsive-container-close,
 header .wp-block-navigation__responsive-container-close {
@@ -1387,14 +1579,13 @@ header.site-header .c-title a:hover,
 header .c-title a:hover {
   background-size: 100% 4px;
 }
-
-/* 600px以下：スクロール開始後はハンバーガーの上余白を消す */
 @media screen and (max-width: 600px) {
   html.is-scrolled-sp header.site-header .wp-block-navigation__responsive-container-open,
   html.is-scrolled-sp header .wp-block-navigation__responsive-container-open {
     margin-top: 0;
   }
 }
+
 @media screen and (max-width: 767px) {
   header.site-header {
     padding-inline: 1rem !important;
@@ -1427,6 +1618,20 @@ header .c-title a:hover {
   }
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 @media screen and (max-width: 768px) {
   .gt_float_switcher .gt-selected .gt-current-lang img {
     width: 18px !important;
@@ -1441,6 +1646,79 @@ header .c-title a:hover {
     background-size: 8px;
   }
 }
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
+.p-lang-switch {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 14px 18px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  font-family: "M PLUS 1p", Noto Sans JP, MyYuGothicM, YuGothic, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", Meiryo, Verdana, arial, helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+@media screen and (max-width: 768px) {
+  .p-lang-switch {
+    left: 12px;
+    bottom: 20px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}
+.p-lang-switch__item {
+  color: #3e3e3e;
+  text-decoration: none;
+  background-image: none;
+}
+.p-lang-switch a.p-lang-switch__item {
+  opacity: 0.45;
+  transition: opacity 0.3s ease-out;
+}
+.p-lang-switch a.p-lang-switch__item:hover, .p-lang-switch a.p-lang-switch__item:focus-visible {
+  opacity: 1;
+}
+.p-lang-switch__item.is-current {
+  font-weight: 700;
+}
+.p-lang-switch__sep {
+  color: #3e3e3e;
+  opacity: 0.3;
+}
+
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .p-news {
   backdrop-filter: blur(2.3px) saturate(156%);
   -webkit-backdrop-filter: blur(5px) saturate(156%);
@@ -1475,6 +1753,20 @@ header .c-title a:hover {
   background-size: 100% 2px;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .wpcf7-list-item {
   margin-left: 0;
 }
@@ -1594,6 +1886,20 @@ header .c-title a:hover {
   opacity: 0.7;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .blog .wp-site-blocks,
 .category .wp-site-blocks,
 .post-type-archive-advertisement .wp-site-blocks,
@@ -2092,6 +2398,20 @@ header .c-title a:hover {
   pointer-events: none;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .p-paper-cards {
   display: flex;
   flex-direction: column;
@@ -2199,6 +2519,20 @@ header .c-title a:hover {
   color: #ffffff;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .p-project-note {
   width: clamp(720px, 55%, 50rem);
   margin: 2rem auto 0;
@@ -2309,6 +2643,20 @@ header .c-title a:hover {
   }
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .single-news .wp-site-blocks {
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -2344,6 +2692,20 @@ header .c-title a:hover {
   max-width: none;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .single-books .wp-site-blocks {
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -2378,6 +2740,20 @@ header .c-title a:hover {
   height: 50%;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .single-post .wp-site-blocks {
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -2449,6 +2825,20 @@ header .c-title a:hover {
   padding-left: 1.25rem;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .post-type-archive-books .wp-site-blocks {
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -2525,6 +2915,20 @@ header .c-title a:hover {
   background-size: 100% 1px;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .post-type-archive-news .wp-site-blocks {
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -2636,6 +3040,20 @@ header .c-title a:hover {
   letter-spacing: 1.1px;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .error404 .wp-site-blocks {
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -2684,6 +3102,20 @@ header .c-title a:hover {
   color: #ffffff;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .page .wp-site-blocks,
 .privacy-policy .wp-site-blocks {
   display: grid;
@@ -2740,6 +3172,20 @@ header .c-title a:hover {
   padding-left: 1.25rem;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .p-posts.columns-4 > li, .home .p-ad-posts .wp-block-post, .home .p-query .wp-block-post, .blog .wp-block-post, .category .wp-block-post, .post-type-archive-advertisement .wp-block-post, .post-type-archive-books .wp-block-post {
   position: relative;
 }
@@ -2841,6 +3287,20 @@ header .c-title a:hover {
   opacity: 0.7;
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .p-text-cover {
   display: flex;
   align-items: center;
@@ -2878,6 +3338,20 @@ header .c-title a:hover {
   transform: scale(1.1);
 }
 
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 .u-margin__y0 {
   margin: 0 auto !important;
 }
@@ -2937,6 +3411,20 @@ header .c-title a:hover {
     height: 1rem !important;
   }
 }
+/* ==========================================================================
+   Main Stylesheet
+   ========================================================================== */
+/**
+ * メインスタイルシート
+ * FLOCSSの設計思想に基づいた構成
+ *
+ * Foundation  → プロジェクトの基盤となるスタイル
+ * Layout      → ページを構成する大きなブロックのスタイル
+ * Object      → ページを構成するコンポーネントのスタイル
+ *   Component → 再利用可能な小さな単位のスタイル
+ *   Project   → プロジェクト固有のコンポーネントのスタイル
+ *   Utility   → 汎用的なユーティリティクラスのスタイル
+ */
 /* tab以下：余白を詰める */
 @media screen and (max-width: 768px) {
   .is-frontend .wp-block-cover:has(.p-news) {
@@ -3076,56 +3564,6 @@ header .c-title a:hover {
   .single-post main {
     width: 96%;
   }
-}
-
-/* 言語の切り替え（画面の左下） */
-.p-lang-switch {
-  position: fixed;
-  left: 20px;
-  bottom: 20px;
-  z-index: 999;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 14px 18px;
-  background-color: #ffffff;
-  border-radius: 4px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-  font-family: "M PLUS 1p", Noto Sans JP, MyYuGothicM, YuGothic, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", Meiryo, Verdana, arial, helvetica, sans-serif;
-  font-size: 16px;
-  line-height: 1;
-  letter-spacing: 0.05em;
-}
-@media screen and (max-width: 768px) {
-  .p-lang-switch {
-    left: 12px;
-    bottom: 20px;
-    padding: 10px 14px;
-    font-size: 14px;
-  }
-}
-.p-lang-switch__item {
-  color: #3e3e3e;
-  text-decoration: none;
-  background-image: none;
-}
-.p-lang-switch a.p-lang-switch__item {
-  opacity: 0.45;
-  transition: opacity 0.3s ease-out;
-}
-.p-lang-switch a.p-lang-switch__item:hover, .p-lang-switch a.p-lang-switch__item:focus-visible {
-  opacity: 1;
-}
-.p-lang-switch__item.is-current {
-  font-weight: 700;
-}
-.p-lang-switch__sep {
-  color: #3e3e3e;
-  opacity: 0.3;
-}
-
-.wp-site-blocks {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 /*# sourceMappingURL=style.css.map */

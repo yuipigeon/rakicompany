@@ -99,8 +99,9 @@ header {
       justify-content: center;
       width: 48px;
       height: 48px;
-      margin: 0 !important;
+      margin: 0.5rem 0 0;
       padding: 0;
+      transition: margin-top 0.2s ease;
     }
     svg {
       width: 20px;
@@ -175,7 +176,13 @@ header {
     }
   }
 }
-  
+
+  /* 600px以下：スクロール開始後はハンバーガーの上余白を消す */
+  html.is-scrolled-sp & .wp-block-navigation__responsive-container-open {
+    @include sp-tab {
+      margin-top: 0;
+    }
+  }
 }
 
 header.site-header {
