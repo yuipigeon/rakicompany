@@ -2519,6 +2519,11 @@ header .c-title a:hover {
   color: #ffffff;
 }
 
+.wp-block-group:has(> #papermedia),
+.wp-block-navigation-item:has(> a[href*="/paper-media/"]) {
+  display: none !important;
+}
+
 /* ==========================================================================
    Main Stylesheet
    ========================================================================== */
