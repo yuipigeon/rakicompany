@@ -167,7 +167,8 @@ header {
     transition: background-size 1s ease;
     position: relative;
     @include sp{
-      font-size: 6vw ;
+      // 6vw だとハンバーガーと並べたとき画面に収まらず、ページが横に広がる
+      font-size: 5.2vw ;
     }
     &:hover {
       background-size: 100% 4px;

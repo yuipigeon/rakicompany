@@ -16,6 +16,33 @@ add_action('enqueue_block_editor_assets', function () {
     wp_dequeue_style('rakicompany-style');
 });
 
+// 幅 390px 以下の画面は、390px 幅に固定する。
+// 読み込み後に切り替えると iPhone が倍率 1 のまま残して少しズームした状態で始まるので、
+// <head> の viewport のすぐ後（最初の表示の前）で切り替える。
+// 幅はピンチで変わらない画面の幅（screen）で測る。
+add_action( 'wp_head', function () {
+  ?>
+<script>
+(function () {
+  var meta = document.querySelector('meta[name="viewport"]');
+  if (!meta) return;
+  function screenWidth() {
+    var w = screen.width, h = screen.height;
+    var landscape = window.matchMedia && window.matchMedia('(orientation: landscape)').matches;
+    return landscape ? Math.max(w, h) : Math.min(w, h);
+  }
+  function apply() {
+    var value = screenWidth() <= 390 ? 'width=390' : 'width=device-width, initial-scale=1';
+    if (meta.getAttribute('content') !== value) meta.setAttribute('content', value);
+  }
+  apply();
+  window.addEventListener('orientationchange', apply);
+  window.addEventListener('resize', apply);
+})();
+</script>
+  <?php
+}, 1 );
+
 add_action( 'wp_enqueue_scripts', function() {
   $script_path = get_theme_file_path( '/assets/js/main.js' );
   wp_enqueue_script(

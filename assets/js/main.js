@@ -1,33 +1,4 @@
 
-////////////////////////////////////////////////////////
-// 390以下は同じ幅を固定 //
-////////////////////////////////////////////////////////
-document.addEventListener("DOMContentLoaded", function () {
-  const viewport = document.querySelector('meta[name="viewport"]');
-
-  function getViewportWidth() {
-      if (window.visualViewport && window.visualViewport.width) {
-          return window.visualViewport.width;
-      }
-      return window.innerWidth || document.documentElement.clientWidth;
-  }
-
-  function switchViewport() {
-      if (!viewport) return;
-      const value = getViewportWidth() <= 390
-          ? 'width=390'
-          : 'width=device-width,initial-scale=1';
-      if (viewport.getAttribute('content') !== value) {
-          viewport.setAttribute('content', value);
-      }
-  }
-  if (viewport) {
-      window.addEventListener('resize', switchViewport, false);
-      switchViewport();
-  }
-});
-
-
 const DRAWER_MAX_WIDTH = 599;
 
 (function () {

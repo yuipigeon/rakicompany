@@ -1380,7 +1380,7 @@ header .c-title a {
 @media screen and (max-width: 480px) {
   header.site-header .c-title a,
   header .c-title a {
-    font-size: 6vw;
+    font-size: 5.2vw;
   }
 }
 header.site-header .c-title a:hover,
@@ -3099,7 +3099,7 @@ header .c-title a:hover {
 @media screen and (max-width: 768px) {
   .p-lang-switch {
     left: 12px;
-    bottom: 12px;
+    bottom: 20px;
     padding: 10px 14px;
     font-size: 14px;
   }
@@ -3122,6 +3122,10 @@ header .c-title a:hover {
 .p-lang-switch__sep {
   color: #3e3e3e;
   opacity: 0.3;
+}
+
+.wp-site-blocks {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /*# sourceMappingURL=style.css.map */
