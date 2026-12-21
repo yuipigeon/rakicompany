@@ -8,6 +8,17 @@
  * ヘッダーエリアのレイアウト
  */
 
+// --header-height の初期値。main.js が実測して上書きするまでの間、FV の高さがずれないよう実測値に合わせる
+:root {
+  --header-height: min(100px + 3.5vw, 157px);
+  @media screen and (max-width: 768px) {
+    --header-height: 150px;
+  }
+  @media screen and (max-width: 599px) {
+    --header-height: min(26px + 10.7vw, 81px);
+  }
+}
+
 // NEWS背景白のエリア
 .is-frontend {
   .wp-block-cover:has(.p-news) {
@@ -45,14 +56,15 @@
   .wp-block-cover:has(.p-fv-slider) {
     overflow: hidden;
 
-    > .wp-block-cover__image-background {
-      visibility: hidden;
-    }
-
     > .wp-block-cover__background,
     > .wp-block-cover__inner-container {
       z-index: 1;
     }
+  }
+
+  // 1枚目の準備ができるまでは、元の FV 画像を出したままにする
+  .wp-block-cover:has(.p-fv-slider.is-ready) > .wp-block-cover__image-background {
+    visibility: hidden;
   }
 
   .p-fv-slider {

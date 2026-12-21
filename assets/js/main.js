@@ -23,6 +23,8 @@ const DRAWER_MAX_WIDTH = 599;
   setHeaderHeight();
   window.addEventListener("resize", setHeaderHeight);
   window.addEventListener("load", setHeaderHeight);
+  // ロゴのフォントが入ると高さが変わるので測り直す
+  if (document.fonts) document.fonts.ready.then(setHeaderHeight);
 })();
 
 ////////////////////////////////////////////////////////
@@ -68,6 +70,13 @@ const DRAWER_MAX_WIDTH = 599;
 
   cover.insertBefore(slider, cover.firstChild);
 
+  // 1枚目が描画できる状態になってから、元の FV 画像と入れ替える（先に隠すと一瞬消える）
+  const markReady = () => slider.classList.add("is-ready");
+  const firstImageSettled = slider
+    .querySelector("img")
+    .decode()
+    .then(markReady, () => {});
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
@@ -91,6 +100,7 @@ const DRAWER_MAX_WIDTH = 599;
   };
 
   const advance = () => {
+    markReady();
     const next = (current + 1) % slides.length;
     const currentSlide = slides[current];
     const nextSlide = slides[next];
@@ -105,7 +115,9 @@ const DRAWER_MAX_WIDTH = 599;
     stepTimer = window.setTimeout(advance, holdMs);
   };
 
-  stepTimer = window.setTimeout(advance, holdMs);
+  firstImageSettled.then(() => {
+    stepTimer = window.setTimeout(advance, holdMs);
+  });
 })();
 
 let lockedScrollY = 0;
