@@ -42,7 +42,8 @@
               "fontFamily": "M PLUS 1p",
               "fontWeight": "400",
               "fontStyle": "normal",
-              "src": ["file:./assets/fonts/M_PLUS_1p/MPLUS1p-Regular.ttf"]
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/M_PLUS_1p/MPLUS1p-Regular.woff2"]
             },
             {
               "fontFamily": "M PLUS 1p",
@@ -54,7 +55,8 @@
               "fontFamily": "M PLUS 1p",
               "fontWeight": "700",
               "fontStyle": "normal",
-              "src": ["file:./assets/fonts/M_PLUS_1p/MPLUS1p-Bold.ttf"]
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/M_PLUS_1p/MPLUS1p-Bold.woff2"]
             }
           ]
         },
@@ -102,8 +104,9 @@
               "fontFamily": "Momo Signature",
               "fontWeight": "400",
               "fontStyle": "normal",
+              "fontDisplay": "swap",
               "src": [
-                "file:./assets/fonts/Momo_Signature/MomoSignature-Regular.ttf"
+                "file:./assets/fonts/Momo_Signature/MomoSignature-Regular.woff2"
               ]
             }
           ]

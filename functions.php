@@ -43,6 +43,33 @@ add_action( 'wp_head', function () {
   <?php
 }, 1 );
 
+// FV 1枚目の画像。preload と main.js の img で同じ値を使う（ずれると二重に読み込まれる）
+function raki_fv_first_image() {
+  $image_uri = get_theme_file_uri( '/assets/image' );
+  return array(
+    'src'    => $image_uri . '/1-2000.webp',
+    'srcset' => $image_uri . '/1-1000.webp 1000w, ' . $image_uri . '/1-2000.webp 2000w',
+    'sizes'  => '100vw',
+  );
+}
+
+// 本文フォントと FV 画像の preload。viewport を切り替えるスクリプト（優先度 1）の後に出す
+add_action( 'wp_head', function () {
+  if ( is_front_page() ) {
+    $fv = raki_fv_first_image();
+    printf(
+      '<link rel="preload" as="image" type="image/webp" href="%s" imagesrcset="%s" imagesizes="%s" fetchpriority="high">' . "\n",
+      esc_url( $fv['src'] ),
+      esc_attr( $fv['srcset'] ),
+      esc_attr( $fv['sizes'] )
+    );
+  }
+  printf(
+    '<link rel="preload" as="font" type="font/woff2" href="%s" crossorigin>' . "\n",
+    esc_url( get_theme_file_uri( 'assets/fonts/M_PLUS_1p/MPLUS1p-Regular.woff2' ) )
+  );
+}, 2 );
+
 add_action( 'wp_enqueue_scripts', function() {
   $script_path = get_theme_file_path( '/assets/js/main.js' );
   wp_enqueue_script(
@@ -55,9 +82,12 @@ add_action( 'wp_enqueue_scripts', function() {
 
   if ( is_front_page() ) {
     $image_uri = get_theme_file_uri( '/assets/image' );
+    $first     = raki_fv_first_image();
     wp_localize_script( 'fix-nav-animation', 'rakiFv', array(
-      'images' => array(
-        $image_uri . '/1.webp',
+      'firstSrcset' => $first['srcset'],
+      'firstSizes'  => $first['sizes'],
+      'images'      => array(
+        $first['src'],
         $image_uri . '/2.webp',
         $image_uri . '/3.webp',
         $image_uri . '/4.webp',

@@ -26,7 +26,7 @@ const DRAWER_MAX_WIDTH = 599;
 })();
 
 ////////////////////////////////////////////////////////
-// FV背景：1.webp〜5.webp を5秒ごとにクロスフェード
+// FV背景：5枚の画像（1枚目は srcset で出し分け）を5秒ごとにクロスフェード
 ////////////////////////////////////////////////////////
 (function () {
   const images = window.rakiFv && Array.isArray(window.rakiFv.images)
@@ -48,14 +48,19 @@ const DRAWER_MAX_WIDTH = 599;
     slide.className = "p-fv-slider__slide" + (index === 0 ? " is-active" : "");
 
     const img = document.createElement("img");
-    img.src = src;
     img.alt = "";
     img.decoding = "async";
     if (index === 0) {
       img.fetchPriority = "high";
+      // srcset は src より先に入れる（後だと src の画像も読み込まれる）
+      if (window.rakiFv.firstSrcset) {
+        img.sizes = window.rakiFv.firstSizes;
+        img.srcset = window.rakiFv.firstSrcset;
+      }
     } else {
       img.loading = "lazy";
     }
+    img.src = src;
 
     slide.appendChild(img);
     slider.appendChild(slide);
